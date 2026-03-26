@@ -1,59 +1,146 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TeamFlow API - Team Management & Productivity Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A streamlined Laravel REST API for team collaboration, project management, task tracking, and time management.
 
-## About Laravel
+## 📋 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Core Features
+- **User Authentication** - Secure registration and login with Laravel Sanctum
+- **Workspace Management** - Create and manage team workspaces
+- **Project Management** - Organize projects within workspaces
+- **Task Management** - Create, assign, and track tasks with different priorities and statuses
+- **Time Tracking** - Timer functionality to track time spent on tasks
+- **Analytics**:
+  - Workload analysis and distribution
+  - Anomaly detection (stagnant and overdue tasks)
+- **Recurring Tasks** - Set up tasks that repeat at regular intervals
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Getting Started
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- SQLite or MySQL
+- Postman (for testing)
 
-## Learning Laravel
+### Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clone & Install**
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Setup Database** (SQLite by default)
+   ```bash
+   php artisan migrate
+   ```
 
-## Laravel Sponsors
+3. **Start Server**
+   ```bash
+   php artisan serve
+   ```
+   Server runs on: `http://localhost:8000`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🧪 Testing with Postman
 
-### Premium Partners
+1. Import `TeamFlow_API.postman_collection.json` into Postman
+2. Set environment variables:
+   - `base_url` = `http://localhost:8000`
+   - `token` = (obtained after login)
+3. Test the complete API workflow from authentication to task management
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 📁 Project Structure
 
-## Contributing
+```
+app/
+├── Http/Controllers/API/          # API endpoints
+│   ├── AuthController.php
+│   ├── WorkspaceController.php
+│   ├── ProjectController.php
+│   ├── TaskController.php
+│   ├── TaskTimerController.php
+│   ├── ReportController.php
+│   └── RecurringTaskController.php
+│
+├── Models/                        # Eloquent models
+│   ├── User.php
+│   ├── Workspace.php
+│   ├── Project.php
+│   ├── Task.php
+│   ├── TaskTimer.php
+│   └── RecurringTask.php
+│
+└── Policies/                      # Authorization policies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+database/
+├── migrations/                    # Database schema
+└── factories/                     # Model factories
 
-## Code of Conduct
+routes/
+└── api.php                        # All API routes
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🔐 Security
 
-## Security Vulnerabilities
+- **Authentication** - Laravel Sanctum token-based auth
+- **Authorization** - Policy-based access control
+- **Validation** - All inputs validated before processing
+- **Password Hashing** - bcrypt encryption
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## ✅ Implemented Endpoints
 
-## License
+### Authentication
+- `POST /register` - Create new account
+- `POST /login` - Get authentication token
+- `GET /user` - Get current user profile
+- `POST /logout` - Invalidate token
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Workspaces
+- `GET /workspaces` - List all workspaces
+- `POST /workspaces` - Create workspace
+- `GET /workspaces/{id}` - Get workspace details
+- `PUT /workspaces/{id}` - Update workspace
+- `DELETE /workspaces/{id}` - Delete workspace
+
+### Projects
+- `POST /workspaces/{id}/projects` - Create project
+- `GET /projects/{id}` - Get project details
+- `PUT /projects/{id}` - Update project
+- `DELETE /projects/{id}` - Delete project
+
+### Tasks
+- `GET /projects/{id}/tasks` - List tasks (with filters)
+- `POST /projects/{id}/tasks` - Create task
+- `GET /tasks/{id}` - Get task details
+- `PUT /tasks/{id}` - Update task
+- `DELETE /tasks/{id}` - Delete task
+
+### Task Timers
+- `POST /tasks/{id}/timer/start` - Start tracking time
+- `POST /tasks/timer/{id}/stop` - Stop tracking time
+- `GET /tasks/{id}/timer/current` - Get running timer
+- `GET /tasks/{id}/timers` - Get timer history
+
+### Reports
+- `GET /reports/workload/{projectId}` - Team workload analysis
+- `GET /reports/anomalies/{projectId}` - Find problem tasks
+
+### Recurring Tasks
+- `POST /projects/{id}/recurring-tasks` - Create recurring task
+- `GET /recurring-tasks/{id}` - Get recurring task
+- `PUT /recurring-tasks/{id}` - Update recurring task
+- `DELETE /recurring-tasks/{id}` - Delete recurring task
+
+## 📦 Tech Stack
+
+- **Framework** - Laravel 12
+- **Authentication** - Laravel Sanctum
+- **Database** - SQLite/MySQL
+- **Testing** - Postman Collection
+- **Authorization** - Laravel Policies
+
+---
+
+**Last Updated:** March 26, 2026
